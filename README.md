@@ -1,0 +1,102 @@
+# Tiny details
+
+Small interface pieces with one good effect each. Every piece is a single file with no dependencies, made to be copied into your own app or website.
+
+By **Max Danilov**: [X](https://x.com/maxdanilovdsgn) · [Threads](https://www.threads.com/@distro.ux)
+
+<table>
+<tr>
+<td width="50%"><a href="#crumple-to-delete"><img src="paper/preview.webp" alt="A photo is crumpled into a ball and thrown in the bin"></a></td>
+<td width="50%"><a href="#copy-button-that-eats-the-text"><img src="copy/preview.webp" alt="Letters fly into a copy button"></a></td>
+</tr>
+<tr>
+<td><a href="#delete-to-dust-with-undo"><img src="dust/preview.webp" alt="A list row turns to dust and comes back"></a></td>
+<td><a href="#one-time-code-field"><img src="code-input/preview.webp" alt="A code field spins like the lock of a safe"></a></td>
+</tr>
+<tr>
+<td><a href="#password-field-with-a-flashlight"><img src="password-eye/preview.webp" alt="A beam from the eye button lights up the letters of a password"></a></td>
+<td></td>
+</tr>
+</table>
+
+## How to use
+
+Copy the file into your project and add the lines from its section below. They are plain JavaScript modules, so they work with plain HTML, React, Vue and Svelte.
+
+To play with the demos, clone the repo and run `npx serve`.
+
+## Crumple to delete
+
+Hold a photo and it folds into a paper ball. Let go and it lands in the bin. Undo takes it out and flattens it.
+
+File: [`paper/paper.js`](paper/paper.js) · Demo: [`paper/index.html`](paper/index.html)
+
+```js
+import { holdToCrumple } from './paper.js'
+
+holdToCrumple(photo, {
+  into: bin,
+  onDelete: ball => remove(photo)   // or ball.undo()
+})
+```
+
+## Copy button that eats the text
+
+The letters fly into the button, so people can see that the copy worked.
+
+File: [`copy/copy-button.js`](copy/copy-button.js) · Demo: [`copy/index.html`](copy/index.html)
+
+```html
+<script type="module" src="copy-button.js"></script>
+
+<code id="install">npm install motion</code>
+<copy-button for="install"></copy-button>
+```
+
+## Delete to dust, with undo
+
+Any element on the page falls apart into dust. Undo puts every grain back.
+
+File: [`dust/dust.js`](dust/dust.js) · Demo: [`dust/index.html`](dust/index.html)
+
+```js
+import { dust } from './dust.js'
+
+const gone = dust(row)
+await gone.done      // delete it from your data
+gone.undo()          // or bring it back
+```
+
+## One-time code field
+
+The digits spin in on metal drums, like the lock of a safe. Inside it is a normal input, so paste, SMS autofill and the keyboard work.
+
+File: [`code-input/code-input.js`](code-input/code-input.js) · Demo: [`code-input/index.html`](code-input/index.html)
+
+```html
+<script type="module" src="code-input.js"></script>
+<code-input length="6" done="OPENED"></code-input>
+```
+```js
+const field = document.querySelector('code-input')
+field.addEventListener('complete', async e => {
+  await check(e.detail.value) ? field.success() : field.error()
+})
+```
+
+## Password field with a flashlight
+
+Press the eye and a beam comes out of it. Only the letters you point at can be read. Inside it is a normal password field, so paste and forms work.
+
+File: [`password-eye/password-field.js`](password-eye/password-field.js) · Demo: [`password-eye/index.html`](password-eye/index.html)
+
+```html
+<script type="module" src="password-field.js"></script>
+<password-field name="password" label="Password"></password-field>
+```
+
+## License
+
+[MIT](LICENSE). Use it in anything, paid work included. Keep the line with my name at the top of the file, and if you post something made with it, a mention of [@maxdanilovdsgn](https://x.com/maxdanilovdsgn) is always nice.
+
+Demo photos in `paper/photos` come from the [Flutter Gallery assets](https://pub.dev/packages/flutter_gallery_assets) and keep [their own license](paper/photos/LICENSE).
