@@ -19,6 +19,18 @@ By **Max Danilov**: [X](https://x.com/maxdanilovdsgn) · [Threads](https://www.t
 </tr>
 <tr>
 <td><a href="#swipe-to-peel"><img src="peel-row/preview.webp" alt="A list row peels off like a sticker"></a></td>
+<td><a href="#undo-toast-that-burns-away"><img src="burn-toast/preview.webp" alt="A toast burns from the edge while there is still time to undo"></a></td>
+</tr>
+<tr>
+<td><a href="#hold-to-delete-made-of-glass"><img src="hold-glass/preview.webp" alt="A glass button cracks under the finger and shatters"></a></td>
+<td><a href="#file-upload-that-is-a-pool"><img src="drop-pool/preview.webp" alt="Photos fall into a swimming pool and float there"></a></td>
+</tr>
+<tr>
+<td><a href="#tabs-with-a-drop-of-mercury"><img src="mercury-tabs/preview.webp" alt="A drop of mercury pours from one tab to another"></a></td>
+<td><a href="#images-that-load-like-a-sequin-pillow"><img src="sequin-image/preview.webp" alt="Sequins flip over and turn into a photo"></a></td>
+</tr>
+<tr>
+<td><a href="#slider-full-of-liquid"><img src="fluid-slider/preview.webp" alt="A slider pushes liquid through a glass tube"></a></td>
 <td></td>
 </tr>
 </table>
@@ -127,8 +139,94 @@ peelRow(row, {
 })
 ```
 
+## Undo toast that burns away
+
+A burning toast instead of a countdown. The fire reaches the far edge exactly when the time to undo is over. Press Undo and the toast is whole again.
+
+File: [`burn-toast/burn.js`](burn-toast/burn.js) · Demo: [`burn-toast/index.html`](burn-toast/index.html)
+
+```js
+import { burn } from './burn.js'
+
+const fire = burn(toast, { time: 4000 })
+undoButton.onclick = () => fire.undo()
+if (await fire.done) deleteForReal()   // true: burnt to the end, false: undone
+```
+
+## Hold to delete, made of glass
+
+For the actions people regret. The button cracks while you hold it and shatters when the time is up. Let go early and the cracks close. Space and Enter work too.
+
+File: [`hold-glass/hold-glass.js`](hold-glass/hold-glass.js) · Demo: [`hold-glass/index.html`](hold-glass/index.html)
+
+```js
+import { holdToBreak } from './hold-glass.js'
+
+holdToBreak(button, {
+  time: 1400,                       // how long to hold, ms
+  onBreak: () => deleteProject()
+})
+```
+
+## File upload that is a pool
+
+Drop photos and they float in the water until you send them. Files of the wrong type get thrown out. A click opens the usual file dialog.
+
+File: [`drop-pool/drop-pool.js`](drop-pool/drop-pool.js) · Demo: [`drop-pool/index.html`](drop-pool/index.html)
+
+```js
+import { dropPool } from './drop-pool.js'
+
+const pool = dropPool(zone, {
+  accept: 'image/*,.pdf',
+  onFiles: (good, bad) => upload(good)
+})
+pool.sink()                         // everything dives, the pool is empty again
+```
+
+## Tabs with a drop of mercury
+
+A segmented control where the choice is a puddle of mercury. Click, drag or use the arrow keys. Size, padding and font come from your own CSS.
+
+File: [`mercury-tabs/mercury-tabs.js`](mercury-tabs/mercury-tabs.js) · Demo: [`mercury-tabs/index.html`](mercury-tabs/index.html)
+
+```html
+<div id="tabs"><button>Day</button><button>Week</button><button>Month</button></div>
+```
+```js
+import { mercuryTabs } from './mercury-tabs.js'
+
+mercuryTabs(document.querySelector('#tabs'), {
+  onChange: index => show(index)
+})
+```
+
+## Images that load like a sequin pillow
+
+Sequins shimmer in place of the grey box, then flip over into the picture. Stroke the picture and they flip back. Works on any `<img>`.
+
+File: [`sequin-image/sequin-image.js`](sequin-image/sequin-image.js) · Demo: [`sequin-image/index.html`](sequin-image/index.html)
+
+```js
+import { sequinImage } from './sequin-image.js'
+
+document.querySelectorAll('img').forEach(img => sequinImage(img))
+```
+
+## Slider full of liquid
+
+The handle is a piston in a glass tube. Inside it is a normal range input, so your code, the keyboard and screen readers work as before.
+
+File: [`fluid-slider/fluid-slider.js`](fluid-slider/fluid-slider.js) · Demo: [`fluid-slider/index.html`](fluid-slider/index.html)
+
+```js
+import { fluidSlider } from './fluid-slider.js'
+
+fluidSlider(document.querySelector('input[type=range]'), { color: '#ff3d5a' })
+```
+
 ## License
 
 [MIT](LICENSE). Use it in anything, paid work included. Keep the line with my name at the top of the file, and if you post something made with it, a mention of [@maxdanilovdsgn](https://x.com/maxdanilovdsgn) is always nice.
 
-Demo photos in `paper/photos` and `peel-row/photos` come from the [Flutter Gallery assets](https://pub.dev/packages/flutter_gallery_assets) and keep [their own license](paper/photos/LICENSE).
+The demo photos come from the [Flutter Gallery assets](https://pub.dev/packages/flutter_gallery_assets) and keep [their own license](paper/photos/LICENSE).
