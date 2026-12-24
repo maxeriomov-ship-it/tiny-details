@@ -1,0 +1,16 @@
+import{sunset}from'./sunset.js'
+const css=`.dn{--bg:#eceae6;--card:#fff;--ink:#16161a;--dim:#77757c;--tile:#efedf0;--on:#ff7a3d;position:absolute;inset:0;container-type:size;overflow:hidden;background:var(--bg);font-family:-apple-system,BlinkMacSystemFont,Inter,Onest,system-ui,sans-serif;color:var(--ink);-webkit-font-smoothing:antialiased;isolation:isolate}
+.dn.dark{--bg:#0c0d12;--card:#181a22;--ink:#f3f3f7;--dim:#8d90a0;--tile:#262936;--on:#ff8a4d}
+.dn button{all:unset;box-sizing:border-box;cursor:pointer}.dh{position:absolute;left:6cqmin;right:6cqmin;top:6cqmin;display:flex;align-items:center;justify-content:space-between}.dh h1{margin:0;font-size:6.600cqmin;line-height:1.02;letter-spacing:-.045em;font-weight:680}.dh p{margin:0 0 .8cqmin;font-size:2.700cqmin;color:var(--dim);font-weight:540;letter-spacing:-.01em}
+.dn .sw{width:25cqmin;height:12.500cqmin;border-radius:6.250cqmin;box-shadow:0 0 0 .5cqmin #ffffff1f}.dn .sw:focus-visible{outline:.4cqmin solid var(--on);outline-offset:.8cqmin}
+.da{position:absolute;left:6cqmin;top:25cqmin;bottom:6cqmin;width:46cqmin;border-radius:5cqmin;background:var(--card);box-sizing:border-box;padding:4.400cqmin}.da b{display:block;font-size:14cqmin;letter-spacing:-.06em;line-height:.9;font-weight:690}.da span{display:block;margin-top:1.600cqmin;font-size:2.900cqmin;color:var(--dim);font-weight:540;letter-spacing:-.015em}
+.dg{position:absolute;left:4.400cqmin;right:4.400cqmin;bottom:4.400cqmin;display:grid;grid-template-columns:repeat(6,1fr);gap:1.400cqmin}.dg i{aspect-ratio:1;border-radius:1.500cqmin;background:var(--tile)}.dg i.on{background:var(--on)}
+.db{position:absolute;right:6cqmin;top:25cqmin;bottom:6cqmin;width:39cqmin;display:grid;grid-template-rows:repeat(4,1fr);gap:2.600cqmin}.dr{border-radius:4cqmin;background:var(--card);display:flex;align-items:center;gap:2.600cqmin;padding:0 3.200cqmin}.dr div{flex:1}.dr b{display:block;font-size:3.300cqmin;font-weight:650;letter-spacing:-.025em}.dr span{font-size:2.400cqmin;color:var(--dim);font-weight:520}
+.dr button{width:7cqmin;height:7cqmin;border-radius:50%;background:var(--tile);display:grid;place-items:center}.dr button svg{width:3.800cqmin;fill:none;stroke:#fff;stroke-width:3;stroke-linecap:round;stroke-linejoin:round;opacity:0}.dr button.on{background:var(--on)}.dr button.on svg{opacity:1}`
+export function mount(s){
+  const H=[['Run','5 km, done',1],['Read','20 pages, done',1],['Water','6 of 8 glasses',0],['Sleep','before 11 pm',0]]
+  const on=[1,1,0,1,1,1,1,0,1,1,1,1,1,1,1,1,1,1,1,1,0,0,0,0]
+  s.innerHTML=`<style>${css}</style><div class="dn"><div class="dh"><div><p>Thursday, December 24</p><h1>12 days in a row</h1></div><button class="sw" aria-label="Dark mode"></button></div><div class="da"><b>92%</b><span>of your plan this month</span><div class="dg">${on.map(v=>`<i class="${v?'on':''}"></i>`).join('')}</div></div><div class="db">${H.map(([a,b,v])=>`<div class="dr"><div><b>${a}</b><span>${b}</span></div><button class="${v?'on':''}" aria-label="${a}"><svg viewBox="0 0 24 24"><path d="m5 12.500 4.500 4.500L19 7.500"/></svg></button></div>`).join('')}</div></div>`
+  const r=s.querySelector('.dn');sunset(s.querySelector('.sw'),{root:r,time:3600,onChange:d=>r.classList.toggle('dark',d)})
+  r.querySelector('.db').onclick=e=>e.target.closest('button')?.classList.toggle('on')
+}

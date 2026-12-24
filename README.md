@@ -31,7 +31,15 @@ By **Max Danilov**: [X](https://x.com/maxdanilovdsgn) · [Threads](https://www.t
 </tr>
 <tr>
 <td><a href="#slider-full-of-liquid"><img src="fluid-slider/preview.webp" alt="A slider pushes liquid through a glass tube"></a></td>
-<td></td>
+<td><a href="#product-tour-with-a-lamp"><img src="lamp-tour/preview.webp" alt="The page goes dark, a lamp comes down and swings from one button to the next"></a></td>
+</tr>
+<tr>
+<td><a href="#dark-mode-with-a-sunset"><img src="sunset/preview.webp" alt="The sun sets in a switch and the whole page goes dark with it"></a></td>
+<td><a href="#star-rating-cast-in-gold"><img src="gold-stars/preview.webp" alt="Molten gold runs from star to star"></a></td>
+</tr>
+<tr>
+<td><a href="#download-button-that-prints"><img src="print-download/preview.webp" alt="An invoice comes out of a download button and gets torn off"></a></td>
+<td><a href="#hold-to-approve-with-a-wax-seal"><img src="wax-approve/preview.webp" alt="Hot wax pours onto a contract and gets a brass stamp"></a></td>
 </tr>
 </table>
 
@@ -223,6 +231,68 @@ File: [`fluid-slider/fluid-slider.js`](fluid-slider/fluid-slider.js) · Demo: [`
 import { fluidSlider } from './fluid-slider.js'
 
 fluidSlider(document.querySelector('input[type=range]'), { color: '#ff3d5a' })
+```
+
+## Product tour with a lamp
+
+Give it a list of elements and a short text for each. Everything else goes dark, so people look where you want them to. Pull the chain or press Esc to end it.
+
+File: [`lamp-tour/lamp-tour.js`](lamp-tour/lamp-tour.js) · Demo: [`lamp-tour/index.html`](lamp-tour/index.html)
+
+```js
+import { lampTour } from './lamp-tour.js'
+
+lampTour([
+  { el: '#search', title: 'Find anything', text: 'Type a name, a city or a date.' },
+  { el: '#invite', title: 'Bring friends', text: 'They can edit it with you.' }
+])
+```
+
+## Dark mode with a sunset
+
+A theme switch where the light on the whole page goes down with the sun. It finds the cards and buttons by itself and gives them shadows. Drag the sun to stop at evening.
+
+File: [`sunset/sunset.js`](sunset/sunset.js) · Demo: [`sunset/index.html`](sunset/index.html)
+
+```js
+import { sunset } from './sunset.js'
+
+sunset(document.querySelector('#theme'), {   // an empty button, about 2:1
+  onChange: dark => document.documentElement.dataset.theme = dark ? 'dark' : 'light'
+})
+```
+
+## Star rating cast in gold
+
+Drag and molten gold runs from star to star. Half stars count, it goes into a form like a normal input, and the arrow keys work.
+
+File: [`gold-stars/gold-stars.js`](gold-stars/gold-stars.js) · Demo: [`gold-stars/index.html`](gold-stars/index.html)
+
+```html
+<script type="module" src="gold-stars.js"></script>
+<gold-stars name="rating" value="0" style="width: 320px"></gold-stars>
+```
+
+## Download button that prints
+
+The paper comes out as fast as the file really loads. Tear it off, or press the button again, and the file is saved.
+
+File: [`print-download/print-download.js`](print-download/print-download.js) · Demo: [`print-download/index.html`](print-download/index.html)
+
+```html
+<script type="module" src="print-download.js"></script>
+<print-download file="/invoices/1042.pdf" name="invoice-1042.pdf" preview="/invoices/1042.png">Download invoice</print-download>
+```
+
+## Hold to approve with a wax seal
+
+For contracts, designs and requests. Wax pours while you hold, and you get a seal when you let go. Let go too early and nothing is signed. The mark can be your initials or a logo.
+
+File: [`wax-approve/wax-approve.js`](wax-approve/wax-approve.js) · Demo: [`wax-approve/index.html`](wax-approve/index.html)
+
+```html
+<script type="module" src="wax-approve.js"></script>
+<wax-approve mark="N" style="height: 170px">Hold to sign</wax-approve>
 ```
 
 ## License
