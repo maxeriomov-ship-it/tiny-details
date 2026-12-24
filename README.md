@@ -15,6 +15,10 @@ By **Max Danilov**: [X](https://x.com/maxdanilovdsgn) · [Threads](https://www.t
 </tr>
 <tr>
 <td><a href="#password-field-with-a-flashlight"><img src="password-eye/preview.webp" alt="A beam from the eye button lights up the letters of a password"></a></td>
+<td><a href="#disabled-button-frozen-in-ice"><img src="ice-button/preview.webp" alt="A frozen button thaws as a sign up form is filled in"></a></td>
+</tr>
+<tr>
+<td><a href="#swipe-to-peel"><img src="peel-row/preview.webp" alt="A list row peels off like a sticker"></a></td>
 <td></td>
 </tr>
 </table>
@@ -95,8 +99,36 @@ File: [`password-eye/password-field.js`](password-eye/password-field.js) · Demo
 <password-field name="password" label="Password"></password-field>
 ```
 
+## Disabled button frozen in ice
+
+The button stays frozen, and really disabled, until the form is ready. Every field you fill melts a bit of the ice, so people can see how much is left.
+
+File: [`ice-button/ice-button.js`](ice-button/ice-button.js) · Demo: [`ice-button/index.html`](ice-button/index.html)
+
+```js
+import { iceButton } from './ice-button.js'
+
+const ice = iceButton(document.querySelector('#submit'))
+form.oninput = () => ice.melt(filled / total)   // 0 is frozen, 1 is free
+```
+
+## Swipe to peel
+
+Swipe a row to the left and it comes off like a sticker, with the action under it. Let go early and it sticks back. The Delete key works too.
+
+File: [`peel-row/peel-row.js`](peel-row/peel-row.js) · Demo: [`peel-row/index.html`](peel-row/index.html)
+
+```js
+import { peelRow } from './peel-row.js'
+
+peelRow(row, {
+  label: 'Remove', color: '#ff3b30',
+  onPeel: () => remove(row.id)
+})
+```
+
 ## License
 
 [MIT](LICENSE). Use it in anything, paid work included. Keep the line with my name at the top of the file, and if you post something made with it, a mention of [@maxdanilovdsgn](https://x.com/maxdanilovdsgn) is always nice.
 
-Demo photos in `paper/photos` come from the [Flutter Gallery assets](https://pub.dev/packages/flutter_gallery_assets) and keep [their own license](paper/photos/LICENSE).
+Demo photos in `paper/photos` and `peel-row/photos` come from the [Flutter Gallery assets](https://pub.dev/packages/flutter_gallery_assets) and keep [their own license](paper/photos/LICENSE).
