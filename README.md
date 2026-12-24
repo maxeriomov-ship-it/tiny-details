@@ -41,6 +41,10 @@ By **Max Danilov**: [X](https://x.com/maxdanilovdsgn) · [Threads](https://www.t
 <td><a href="#download-button-that-prints"><img src="print-download/preview.webp" alt="An invoice comes out of a download button and gets torn off"></a></td>
 <td><a href="#hold-to-approve-with-a-wax-seal"><img src="wax-approve/preview.webp" alt="Hot wax pours onto a contract and gets a brass stamp"></a></td>
 </tr>
+<tr>
+<td><a href="#seek-bar-that-is-a-string"><img src="string-player/preview.webp" alt="A guitar string vibrates with the music in place of a seek bar"></a></td>
+<td></td>
+</tr>
 </table>
 
 ## How to use
@@ -293,6 +297,19 @@ File: [`wax-approve/wax-approve.js`](wax-approve/wax-approve.js) · Demo: [`wax-
 ```html
 <script type="module" src="wax-approve.js"></script>
 <wax-approve mark="N" style="height: 170px">Hold to sign</wax-approve>
+```
+
+## Seek bar that is a string
+
+The string vibrates with whatever your `<audio>` is playing. Pull it to jump to another moment. The arrow keys work too, and it adds no sound of its own. The song in the demo is ours, so you can use it as well.
+
+File: [`string-player/string-player.js`](string-player/string-player.js) · Demo: [`string-player/index.html`](string-player/index.html)
+
+```html
+<script type="module" src="string-player.js"></script>
+
+<audio id="song" src="song.mp3"></audio>
+<string-player for="song"></string-player>
 ```
 
 ## License
